@@ -633,7 +633,8 @@ footer { background: #0f1923; padding: 28px 16px; }
 }
 #login-page.show { display: flex; }
 .login-box {
-  max-width: 400px; margin: 0; padding: 36px; width: 100%; animation: slideUp .3s ease;
+  max-width: 400px; margin: 0 auto; padding: 36px; width: 100%;
+  animation: slideUp .3s ease;
   background: white; border-radius: 20px; box-shadow: var(--shadow-md);
   text-align: center;
 }
@@ -1202,7 +1203,7 @@ footer { background: #0f1923; padding: 28px 16px; }
 </div>
 
 <!-- ─── MAIN SCRIPT ─── -->
-<script>
+<script type="module">
 // =========================================================
 // GLOBALS
 // =========================================================
@@ -1451,7 +1452,7 @@ function adminBtnClick() {
 
 function showLoginPage() {
   document.getElementById('login-page').classList.add('show');
-  setTimeout(() => document.getElementById('login-email').focus(), 100);
+  setTimeout(() => { const el = document.getElementById('login-email'); if(el) el.focus(); }, 150);
 }
 function hideLoginPage() {
   document.getElementById('login-page').classList.remove('show');
@@ -1912,6 +1913,37 @@ function sendH() { try { window.parent.postMessage({ type: 'setHeight', height: 
 window.addEventListener('load', sendH);
 new MutationObserver(sendH).observe(document.body, { childList: true, subtree: true, attributes: true });
 setTimeout(sendH, 800);
+
+// ── Expose ke window agar bisa dipanggil dari HTML onclick ──
+window.adminBtnClick       = adminBtnClick;
+window.showAdminPanel      = showAdminPanel;
+window.hideAdminPanel      = hideAdminPanel;
+window.switchAdminTab      = switchAdminTab;
+window.doLogin             = doLogin;
+window.doLogout            = doLogout;
+window.showLoginPage       = showLoginPage;
+window.hideLoginPage       = hideLoginPage;
+window.openModalGaleri     = openModalGaleri;
+window.editGaleri          = editGaleri;
+window.saveGaleri          = saveGaleri;
+window.deleteGaleri        = deleteGaleri;
+window.previewGaleriFoto   = previewGaleriFoto;
+window.openModalVideo      = openModalVideo;
+window.editVideo           = editVideo;
+window.saveVideo           = saveVideo;
+window.deleteVideo         = deleteVideo;
+window.previewVideoThumb   = previewVideoThumb;
+window.saveSambutan        = saveSambutan;
+window.previewSambutanFoto = previewSambutanFoto;
+window.saveLogo            = saveLogo;
+window.previewLogo         = previewLogo;
+window.saveInfo            = saveInfo;
+window.closeModal          = closeModal;
+window.playVideo           = playVideo;
+window.toggleMenu          = toggleMenu;
+window.tutupMenu           = tutupMenu;
+window.kirimForm           = kirimForm;
+window.showToast           = showToast;
 </script>
 </body>
 </html>
