@@ -625,11 +625,15 @@ footer { background: #0f1923; padding: 28px 16px; }
 .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
 @keyframes shimmer { to { background-position: -200% center; } }
 
-/* Login form in page */
-#login-page { display: none; }
-#login-page.active { display: block; }
+/* Login modal */
+#login-page {
+  display: none; position: fixed; inset: 0; z-index: 4000;
+  background: rgba(0,0,0,.65); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+#login-page.show { display: flex; }
 .login-box {
-  max-width: 400px; margin: 60px auto; padding: 36px;
+  max-width: 400px; margin: 0; padding: 36px; width: 100%; animation: slideUp .3s ease;
   background: white; border-radius: 20px; box-shadow: var(--shadow-md);
   text-align: center;
 }
@@ -667,7 +671,7 @@ footer { background: #0f1923; padding: 28px 16px; }
   </div>
   <div class="nav-right">
     <span id="admin-badge">ADMIN</span>
-    <button id="admin-btn" onClick="showAdminPanel()">🛡️ Admin</button>
+    <button id="admin-btn" onclick="adminBtnClick()">🔐 Admin</button>
     <button id="logout-btn" onClick="doLogout()">Keluar</button>
   </div>
   <button class="hamburger" onClick="toggleMenu()">☰</button>
@@ -1441,12 +1445,16 @@ function hideAdminPanel() {
   document.body.style.overflow = '';
 }
 
+function adminBtnClick() {
+  if (isAdmin) { showAdminPanel(); } else { showLoginPage(); }
+}
+
 function showLoginPage() {
-  document.getElementById('login-page').style.display = 'block';
-  window.scrollTo(0, 0);
+  document.getElementById('login-page').classList.add('show');
+  setTimeout(() => document.getElementById('login-email').focus(), 100);
 }
 function hideLoginPage() {
-  document.getElementById('login-page').style.display = 'none';
+  document.getElementById('login-page').classList.remove('show');
 }
 
 function switchAdminTab(tab) {
